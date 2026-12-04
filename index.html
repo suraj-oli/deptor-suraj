@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ram's Debt Tracker</title>
+  <meta name="description"
+    content="Fast, offline-first shop debt tracking app for Ram. Easily track money owed, payments, and shop transaction history.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- Top Application Header -->
+  <header class="app-header">
+    <div class="header-container">
+      <a href="#" class="brand" id="brandLink">
+        <div class="brand-icon">S</div>
+        <div class="brand-text">
+          <h1>Suraj's Debtor Tracker</h1>
+          <p>Shop Khata Book</p>
+        </div>
+      </a>
+      <button class="btn btn-primary" id="openAddShopHeaderBtn">
+        <span>+ Add Shop</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main View Wrapper -->
+  <main class="app-main">
+
+    <!-- View 1: Dashboard -->
+    <div id="dashboardView" class="view">
+
+      <!-- Search Input -->
+      <div class="search-container">
+        <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input type="text" id="searchInput" class="search-input" placeholder="Search shops by name or address..."
+          id="shopSearchInput">
+      </div>
+
+      <!-- Summary Statistics Grid -->
+      <div class="summary-cards">
+        <div class="card summary-card outstanding">
+          <span class="label">Total Outstanding</span>
+          <span class="value" id="statTotalOutstanding">Rs. 0</span>
+        </div>
+        <div class="card summary-card shops">
+          <span class="label">Shops Owing</span>
+          <span class="value" id="statTotalShops">0 Shops</span>
+        </div>
+        <div class="card summary-card collected">
+          <span class="label">Collected Today</span>
+          <span class="value" id="statCollectedToday">Rs. 0</span>
+        </div>
+      </div>
+
+      <!-- Today's Collection Section -->
+      <div id="paidTodaySection" class="hidden">
+        <div class="section-header" style="margin-bottom: 0.5rem;">
+          <h2 class="section-title">
+            <span>Paid Today</span>
+            <span class="badge" id="paidTodayCount">0</span>
+          </h2>
+        </div>
+        <div id="paidTodayList" class="paid-today-list">
+          <!-- Dynamic Paid Today Shop Items -->
+        </div>
+      </div>
+
+      <!-- Active Debt Shops Section -->
+      <div>
+        <div class="section-header" style="margin-bottom: 0.75rem;">
+          <h2 class="section-title">
+            <span id="shopsListTitle">Your Shops</span>
+            <span class="badge" id="activeShopsCount">0</span>
+          </h2>
+        </div>
+        <div id="shopsList" class="shop-list">
+          <!-- Dynamic Active Shop Cards -->
+        </div>
+      </div>
+
+    </div>
+
+    <!-- View 2: Shop Detail Account Page -->
+    <div id="shopDetailView" class="view hidden">
+
+      <div class="detail-header">
+        <button id="backToDashboardBtn" class="back-btn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+          </svg>
+          <span>Back to Dashboard</span>
+        </button>
+      </div>
+
+      <div class="shop-detail-card">
+        <div class="shop-detail-top">
+          <div class="shop-detail-title">
+            <h2 id="detailShopName">Shop Name</h2>
+            <p id="detailShopAddress">Address</p>
+          </div>
+          <button id="editShopBtn" class="btn btn-secondary btn-icon-only" title="Edit Shop Info">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+              <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+            </svg>
+          </button>
+        </div>
+
+        <div id="detailNotesContainer" class="shop-notes-box hidden">
+          <strong>Note:</strong> <span id="detailShopNotes"></span>
+        </div>
+
+        <div class="balance-box">
+          <div class="balance-title">Current Debt</div>
+          <div class="balance-amount" id="detailShopBalance">Rs. 0</div>
+        </div>
+
+        <div class="action-buttons">
+          <button id="openAddDebtBtn" class="btn btn-debt">
+            <span>+ Add Debt</span>
+          </button>
+          <button id="openAddPaymentBtn" class="btn btn-payment">
+            <span>− Add Payment</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Transaction History Section -->
+      <div>
+        <div class="history-controls" style="margin-bottom: 0.75rem;">
+          <h3 class="section-title">Transaction History</h3>
+          <div class="filter-group">
+            <button class="filter-btn active" data-filter="ALL">All</button>
+            <button class="filter-btn" data-filter="DEBT">Debt Added</button>
+            <button class="filter-btn" data-filter="PAYMENT">Payments</button>
+          </div>
+        </div>
+
+        <div id="transactionList" class="transaction-list">
+          <!-- Dynamic Transaction Cards -->
+        </div>
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- Modal: Add / Edit Shop -->
+  <div id="shopModal" class="modal-overlay hidden">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="shopModalTitle">Add New Shop</h3>
+        <button class="btn-icon-only closeModalBtn">&times;</button>
+      </div>
+      <form id="shopForm">
+        <input type="hidden" id="shopFormId">
+        <div class="form-group">
+          <label for="shopNameInput">Shop Name *</label>
+          <input type="text" id="shopNameInput" class="form-control" placeholder="e.g. ABC Store" required
+            autocomplete="off">
+          <div class="error-message" id="shopNameError">Shop name is required.</div>
+        </div>
+        <div class="form-group">
+          <label for="shopAddressInput">Address</label>
+          <input type="text" id="shopAddressInput" class="form-control" placeholder="e.g. Main Road, City"
+            autocomplete="off">
+        </div>
+        <div class="form-group">
+          <label for="shopNotesInput">Notes</label>
+          <textarea id="shopNotesInput" class="form-control" placeholder="e.g. Usually pays every Friday"></textarea>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary closeModalBtn">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="saveShopBtn">Save Shop</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Add Debt -->
+  <div id="addDebtModal" class="modal-overlay hidden">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Add Debt</h3>
+        <button class="btn-icon-only closeModalBtn">&times;</button>
+      </div>
+      <form id="addDebtForm">
+        <div class="form-group">
+          <label for="debtAmountInput">Amount (Rs.) *</label>
+          <input type="number" id="debtAmountInput" class="form-control" placeholder="0" min="1" step="any" required
+            autocomplete="off">
+          <div class="error-message" id="debtAmountError">Please enter a valid amount greater than 0.</div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary closeModalBtn">Cancel</button>
+          <button type="submit" class="btn btn-primary">Add Debt</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Add Payment -->
+  <div id="addPaymentModal" class="modal-overlay hidden">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Add Payment</h3>
+        <button class="btn-icon-only closeModalBtn">&times;</button>
+      </div>
+      <form id="addPaymentForm">
+        <div class="form-group">
+          <label for="paymentAmountInput">Amount (Rs.) *</label>
+          <input type="number" id="paymentAmountInput" class="form-control" placeholder="0" min="1" step="any" required
+            autocomplete="off">
+          <div class="error-message" id="paymentAmountError">Payment cannot be greater than the current debt.</div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary closeModalBtn">Cancel</button>
+          <button type="submit" class="btn btn-primary">Add Payment</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Edit Transaction -->
+  <div id="editTransactionModal" class="modal-overlay hidden">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="editTxModalTitle">Edit Transaction</h3>
+        <button class="btn-icon-only closeModalBtn">&times;</button>
+      </div>
+      <form id="editTransactionForm">
+        <input type="hidden" id="editTxId">
+        <div class="form-group">
+          <label for="editTxAmountInput">Amount (Rs.) *</label>
+          <input type="number" id="editTxAmountInput" class="form-control" placeholder="0" min="1" step="any" required
+            autocomplete="off">
+          <div class="error-message" id="editTxAmountError">Invalid amount.</div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary closeModalBtn">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Confirmation -->
+  <div id="confirmModal" class="modal-overlay hidden">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="confirmModalTitle">Confirm Action</h3>
+        <button class="btn-icon-only closeModalBtn">&times;</button>
+      </div>
+      <p id="confirmModalMessage" style="font-size: 0.9375rem; color: var(--text-muted); margin-bottom: 1.25rem;">
+        Are you sure you want to proceed?
+      </p>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary closeModalBtn">Cancel</button>
+        <button type="button" class="btn btn-danger" id="confirmActionBtn">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+
+</html>
