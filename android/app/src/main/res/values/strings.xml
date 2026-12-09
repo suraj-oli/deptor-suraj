@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">SEPTER</string>
+    <string name="title_activity_main">SEPTER</string>
+    <string name="package_name">com.septer.app</string>
+    <string name="custom_url_scheme">com.septer.app</string>
+</resources>

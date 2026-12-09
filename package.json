@@ -1,0 +1,24 @@
+{
+  "name": "septer",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "SEPTER — Offline-first shop debt and payment tracker",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@capacitor/android": "^9.1.1",
+    "@capacitor/core": "^9.1.1",
+    "@fontsource/inter": "^5.1.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^9.1.1",
+    "fake-indexeddb": "^6.0.0",
+    "vite": "^5.4.11",
+    "vitest": "^2.1.8"
+  }
+}

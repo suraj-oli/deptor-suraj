@@ -198,6 +198,21 @@ body {
   color: var(--text-main);
 }
 
+.shop-detail-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.btn-icon-danger {
+  color: var(--debt-color);
+}
+
+.btn-icon-danger:hover {
+  background-color: var(--debt-bg);
+  color: var(--debt-color);
+}
+
 .btn-full {
   width: 100%;
 }
